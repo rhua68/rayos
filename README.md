@@ -1,6 +1,6 @@
-# ReadyChair
+# RayOS
 
-ReadyChair turns diagnosed-but-unscheduled dental treatment into booked appointments. If the
+RayOS turns diagnosed-but-unscheduled dental treatment into booked appointments. If the
 patient can stay, it books them the same day. If they can't, it books the next date when the
 chair, dentist, printer and resin are all guaranteed to be ready.
 
@@ -10,7 +10,7 @@ three phases:
 
 1. **Beside the PMS (this demo).** Connects to Dentrix or Open Dental through an adapter, so
    offices get value without switching systems.
-2. **Own the schedule and treatment plan.** The front desk books in ReadyChair, and the old PMS
+2. **Own the schedule and treatment plan.** The front desk books in RayOS, and the old PMS
    keeps billing and charting.
 3. **The full PMS.** Charting, billing and claims, built around printing.
 
@@ -26,7 +26,7 @@ All patients, offices, prices and times in the demo are made up.
 |---|---|
 | **Morning huddle** | The morning list: today's patients with printable treatment waiting, who can finish it today, and the next ready date for everyone else |
 | **Offer panel** | The price after insurance, the plan for the visit (chair, print, wash and cure, seat), the next three ready dates, a script for the front desk, and a one-click booking |
-| **Schedule** | Chairs and printers side by side. Bookings made by ReadyChair are outlined in amber |
+| **Schedule** | Chairs and printers side by side. Bookings made by RayOS are outlined in amber |
 | **Patients** | The mock PMS: tooth chart, insurance, treatment plan, appointments |
 | **Materials** | Resin on hand, resin reserved by booked prints, the forecast for the next 3 weeks, when to reorder, and an auto-order switch that orders from SprintRay when stock drops below a level you set |
 | **Fleet view** | What SprintRay sees across offices: printer use, resin already booked, offices about to run out, idle printers |
@@ -73,7 +73,7 @@ the demo data on every start. Add `ANTHROPIC_API_KEY` as a variable for AI scrip
 
 ```
 backend/app/
-  pms/adapter.py      The only way ReadyChair talks to a PMS. Swap MockPMS for an Open Dental adapter.
+  pms/adapter.py      The only way RayOS talks to a PMS. Swap MockPMS for an Open Dental adapter.
   pms/mock.py         The mock PMS
   engine/feasibility  Can this treatment happen at this time? Dentist, chair, patient, printer, resin
   engine/huddle       The morning list, planned so no two offers share a dentist, chair, printer or resin
@@ -88,7 +88,7 @@ frontend/src/         React + TypeScript + Tailwind
 **Rules decide, AI explains.** Whether a time works is plain code with tests, so every offer can
 be checked and explained ("not today: no dentist free long enough"). AI only writes the words.
 
-**Nothing happens without staff.** ReadyChair suggests. A person clicks Book.
+**Nothing happens without staff.** RayOS suggests. A person clicks Book.
 
 ## Not in the demo, on purpose
 

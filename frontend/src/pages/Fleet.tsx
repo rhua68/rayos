@@ -16,7 +16,7 @@ export function Fleet() {
         {s.offices_at_risk > 0 && ` ${s.offices_at_risk} will run out of resin before their booked prints.`}
       </h1>
       <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-        Every booking in ReadyChair reserves resin, so demand is known weeks ahead. SprintRay can ship before an
+        Every booking in RayOS reserves resin, so demand is known weeks ahead. SprintRay can ship before an
         office runs short and help the offices whose printers sit idle.
       </p>
 

@@ -1,10 +1,10 @@
-# ReadyChair: plan
+# RayOS: plan
 
 ## The pitch
 SprintRay should build the next generation of practice management software around something
 no PMS schedules today: the printer. In a SprintRay PMS, chairs, dentists, printers and resin
 share one schedule, so same-visit dentistry becomes a routine booking instead of a heroic
-effort. ReadyChair is the first piece of that PMS. It starts where today's PMSs are weakest and
+effort. RayOS is the first piece of that PMS. It starts where today's PMSs are weakest and
 grows from there into the whole system.
 
 ## The problem
@@ -18,7 +18,7 @@ grows from there into the whole system.
   connects the office's unscheduled treatment list to the printer in the back room.
 
 ## The idea
-Every morning, ReadyChair shows which patients already on today's schedule have diagnosed
+Every morning, RayOS shows which patients already on today's schedule have diagnosed
 treatment SprintRay printers can make, and fits it in right after their visit. If they can't
 stay, it books the next date when the chair, dentist, printer and resin are all ready. Either
 way, the patient leaves with an appointment.
@@ -31,11 +31,11 @@ way, the patient leaves with an appointment.
 - It's useful on day one without asking an office to leave its current PMS.
 
 ## How it becomes the PMS
-**Phase 1: beside the PMS (this demo).** ReadyChair reads the schedule, patients and treatment
+**Phase 1: beside the PMS (this demo).** RayOS reads the schedule, patients and treatment
 plans through an adapter and writes bookings back. Offices keep Dentrix or Open Dental. The
 value: same-day and next-ready-date booking, resin reservations, and SprintRay's fleet view.
 
-**Phase 2: own the schedule and treatment plan.** Once the front desk books through ReadyChair
+**Phase 2: own the schedule and treatment plan.** Once the front desk books through RayOS
 every day, the schedule and treatment plan move into it. The old PMS keeps billing and charting.
 The demo's mock PMS (schedule with printer lanes, patients, tooth chart, treatment plans,
 insurance estimates) is a first version of this layer.
@@ -48,7 +48,7 @@ Each phase pays for itself before the next one starts. No office has to migrate 
 
 ## Judgment calls
 1. **Start beside the PMS, not instead of it.** More than 48,000 practices use Dentrix
-   alone [3], and switching a PMS is slow and painful for an office. ReadyChair connects through
+   alone [3], and switching a PMS is slow and painful for an office. RayOS connects through
    an adapter first and takes over the PMS one piece at a time.
 2. **Rules decide, AI explains.** Scheduling, prices and resin are plain, tested code. AI
    writes the front-desk script, and any AI text with a number not in the facts is rejected.
@@ -85,7 +85,7 @@ locations, HIPAA hosting. All of it is Phase 2 or 3 work, and none of it tests t
   about 90 minutes of chair time and 25 minutes of printing for a crown)
 - Whether patients accept same-day offers more often than "call to schedule"
 - How front desks code printed ceramic crowns today
-- Whether offices that book through ReadyChair daily would move scheduling into it (the Phase 2 bet)
+- Whether offices that book through RayOS daily would move scheduling into it (the Phase 2 bet)
 
 ## What I'd build next
 Phase 1, first 90 days:
@@ -96,7 +96,7 @@ Phase 1, first 90 days:
 
 Toward Phases 2 and 3:
 5. AI clinical note → CDT code and claim attachments for printed restorations
-6. Scheduling and treatment plans stored in ReadyChair, with the old PMS kept in sync
+6. Scheduling and treatment plans stored in RayOS, with the old PMS kept in sync
 
 ## Sources
 1. Henry Schein One, "Average providers are losing hundreds of thousands in unscheduled treatment": https://henryscheinone.com/insights/blogs/average-providers-are-losing-hundreds-of-thousands-in-unscheduled-treatment

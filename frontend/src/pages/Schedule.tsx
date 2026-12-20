@@ -24,7 +24,7 @@ export function Schedule() {
   return (
     <div className="px-6 py-10 lg:px-10">
       <h1 className="text-3xl font-semibold text-scrub">{longDay(data.date)}</h1>
-      <p className="mt-2 text-ink-soft">Chairs on the left, printers on the right. Outlined in amber: booked by ReadyChair.</p>
+      <p className="mt-2 text-ink-soft">Chairs on the left, printers on the right. Outlined in amber: booked by RayOS.</p>
       <div className="mt-5 flex gap-1.5 overflow-x-auto pb-2" role="tablist" aria-label="Day">
         {data.days.map((x: string) => (
           <button key={x} role="tab" aria-selected={x === data.date} onClick={() => setD(x)}

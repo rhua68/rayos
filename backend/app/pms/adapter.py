@@ -1,6 +1,6 @@
-"""The boundary between ReadyChair and a practice management system.
+"""The boundary between RayOS and a practice management system.
 
-ReadyChair never reads PMS tables directly. Everything goes through PMSAdapter, so
+RayOS never reads PMS tables directly. Everything goes through PMSAdapter, so
 supporting Open Dental or Dentrix means writing one new adapter, not changing the engine.
 MockPMS (mock.py) implements it on top of the demo database.
 """

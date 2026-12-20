@@ -1,6 +1,6 @@
 """The demo clock.
 
-By default ReadyChair pretends it is 7:45 AM today (morning huddle time), so the demo
+By default RayOS pretends it is 7:45 AM today (morning huddle time), so the demo
 looks the same whenever it is opened. Set READYCHAIR_REAL_CLOCK=1 to use the real time.
 """
 import os

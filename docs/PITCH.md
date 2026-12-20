@@ -1,4 +1,4 @@
-# ReadyChair: SprintRay's PMS, starting with the printer
+# RayOS: SprintRay's PMS, starting with the printer
 
 **Live demo:** [link] · **Video:** [link] · **Code:** [link]
 
@@ -16,20 +16,20 @@ and the dentist. Then same-visit dentistry is just a booking. No other PMS compa
 this well, because none of them know the printers.
 
 ## What I built
-ReadyChair, the first piece. Each morning it lists patients already on today's schedule who have
+RayOS, the first piece. Each morning it lists patients already on today's schedule who have
 printable treatment waiting. It fits that treatment in right after their visit or, if they
 can't stay, books the next date when chair, dentist, printer and resin are all free. It shows the
 price after insurance and a script for the front desk, and a staff member clicks Book. Booking
 queues the print and reserves the resin, and if that pushes a resin below the office's set level,
-ReadyChair can order more from SprintRay automatically. SprintRay gets a fleet view of resin demand and idle
+RayOS can order more from SprintRay automatically. SprintRay gets a fleet view of resin demand and idle
 printers across offices.
 
 ## How it becomes the PMS
-| Phase | What the office uses | What ReadyChair owns | Move on when |
+| Phase | What the office uses | What RayOS owns | Move on when |
 |---|---|---|---|
-| **1. Beside the PMS** | Their current PMS, plus ReadyChair each morning | Same-day and next-ready-date booking, print queue, resin | Most printable cases are booked through ReadyChair |
-| **2. Own the schedule** | ReadyChair for scheduling and treatment plans; old PMS for billing | Schedule, treatment plan, patient record | The old PMS is mostly a billing system |
-| **3. The full PMS** | ReadyChair only | Charting, billing, claims, messages, built around printing | — |
+| **1. Beside the PMS** | Their current PMS, plus RayOS each morning | Same-day and next-ready-date booking, print queue, resin | Most printable cases are booked through RayOS |
+| **2. Own the schedule** | RayOS for scheduling and treatment plans; old PMS for billing | Schedule, treatment plan, patient record | The old PMS is mostly a billing system |
+| **3. The full PMS** | RayOS only | Charting, billing, claims, messages, built around printing | — |
 
 No office has to switch systems to get value, and each phase pays for itself before the next
 one starts.
@@ -37,7 +37,7 @@ one starts.
 ## Why SprintRay wins this
 - SprintRay already has printers in offices and a relationship with each of them.
 - Resin, print and design data tell SprintRay what's coming. No PMS vendor has that.
-- Every booking ReadyChair makes means more resin and more design use for SprintRay.
+- Every booking RayOS makes means more resin and more design use for SprintRay.
 
 ## Judgment calls
 - **Rules decide, AI explains.** Scheduling, prices and resin are tested code. AI writes the

@@ -1,6 +1,6 @@
 # Build log
 
-How ReadyChair was built, the decisions made along the way, and the mistakes caught.
+How RayOS was built, the decisions made along the way, and the mistakes caught.
 Built with Claude (planning and code) and directed and reviewed by me. Keep adding entries.
 
 ## Fri Dec 18: first working version
@@ -36,7 +36,7 @@ fix what looked wrong.
 ## Fri Dec 18: reframed the pitch
 
 **Decision:** The challenge asks how I'd build SprintRay's next PMS. "Don't rebuild the PMS"
-could read as dodging that. ReadyChair is now pitched as the first phase of a PMS built around
+could read as dodging that. RayOS is now pitched as the first phase of a PMS built around
 printing: beside the PMS, then own the schedule, then the full PMS. The code didn't change.
 
 **Decided against:** Building a generic PMS. It would be a thin copy of Dentrix in a weekend,
@@ -46,7 +46,7 @@ and it wouldn't use anything only SprintRay has.
 
 **Decision:** Each resin has an auto-order switch and a stock level (the existing reorder point,
 now editable on the Materials page). When a booking pushes the 3-week forecast below that level,
-ReadyChair orders the suggested bottles from SprintRay. Turning it on while already low orders
+RayOS orders the suggested bottles from SprintRay. Turning it on while already low orders
 right away. Demo orders still arrive instantly; real ones would track shipping time.
 
 **Mistake caught:** Claude's first test passed for the wrong reason. Its threshold was already
@@ -70,6 +70,13 @@ booked. Fixed with a flush before the check.
 48,000 practices, the ADA survey says 17% of dentists use a printer, and the unscheduled-treatment
 figure is Henry Schein One's "hundreds of thousands per provider". "Half of accepted cases get
 completed" had no source and was removed. Sources are listed in PLAN.md.
+
+## Sun Dec 20: renamed ReadyChair to RayOS
+"ReadyChair" named phase 1 only, a chair that's ready. The pitch is a full PMS, so the name
+should fit phase 3. RayOS sits with SprintRay's own naming (RayWare). Considered InstaBook: it
+says "book it now" well but reads like a consumer app and names one feature, not the system.
+Internal names (`booked_by_readychair`, `READYCHAIR_*` env vars, the database file) were kept to
+avoid breaking code and data for no visible gain.
 
 ## Next entries
 Add what you change, what Claude got wrong, and what you decided against.

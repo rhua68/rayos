@@ -1,8 +1,8 @@
 """Data model.
 
 The first group of tables stands in for a practice management system (PMS) such as
-Dentrix or Open Dental. ReadyChair only reads them through app/pms/adapter.py.
-The second group belongs to ReadyChair itself: printers, materials, print jobs and offers.
+Dentrix or Open Dental. RayOS only reads them through app/pms/adapter.py.
+The second group belongs to RayOS itself: printers, materials, print jobs and offers.
 """
 from __future__ import annotations
 
@@ -125,7 +125,7 @@ class Appointment(Base):
     operatory: Mapped[Operatory] = relationship()
 
 
-# ---------------------------------------------------------------- ReadyChair
+# ---------------------------------------------------------------- RayOS
 class Material(Base):
     """A printing material (resin) at one office."""
     __tablename__ = "materials"
@@ -173,7 +173,7 @@ class PrintJob(Base):
 
 
 class Offer(Base):
-    """A same-day or later-date offer made to a patient through ReadyChair."""
+    """A same-day or later-date offer made to a patient through RayOS."""
     __tablename__ = "offers"
     id: Mapped[int] = mapped_column(primary_key=True)
     treatment_item_id: Mapped[int] = mapped_column(ForeignKey("treatment_items.id"))

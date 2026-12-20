@@ -1,4 +1,4 @@
-# ReadyChair
+# RayOS
 
 Demo for a SprintRay software engineering internship challenge (due Monday). Builds on a
 dental PMS idea: find diagnosed-but-unscheduled printable treatment for patients already on

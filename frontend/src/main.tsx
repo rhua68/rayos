@@ -27,7 +27,7 @@ function Shell() {
       <nav className="flex flex-col px-4 py-5 text-white lg:sticky lg:top-0 lg:h-screen" aria-label="Main">
         <div className="flex items-center gap-2.5 px-2">
           <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden><rect width="32" height="32" rx="7" fill="#0A3738" /><path d="M9 22V10h7a4 4 0 0 1 0 8h-7m7 0 5 4" stroke="#D9901A" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          <span className="text-lg font-semibold tracking-tight">ReadyChair</span>
+          <span className="text-lg font-semibold tracking-tight">RayOS</span>
         </div>
         <div className="mt-8 flex flex-row flex-wrap gap-1 lg:flex-col">
           {NAV.map(({ to, label, icon: Icon, end }) => (

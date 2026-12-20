@@ -1,4 +1,4 @@
-"""Can this treatment be done at this time? The core of ReadyChair.
+"""Can this treatment be done at this time? The core of RayOS.
 
 A slot works only when all of these are true at once:
   * a dentist is free for the whole appointment (the diagnosing dentist is tried first)

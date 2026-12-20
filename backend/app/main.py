@@ -1,4 +1,4 @@
-"""ReadyChair API. Run:  uvicorn app.main:app --reload --port 8810"""
+"""RayOS API. Run:  uvicorn app.main:app --reload --port 8810"""
 from __future__ import annotations
 
 from datetime import date, datetime, time
@@ -24,7 +24,7 @@ from .models import Appointment, Material, Office, PrintJob, Printer, TreatmentI
 from .pms.mock import MockPMS
 from .seed import build
 
-app = FastAPI(title="ReadyChair", version="0.1.0")
+app = FastAPI(title="RayOS", version="0.1.0")
 
 
 @app.on_event("startup")

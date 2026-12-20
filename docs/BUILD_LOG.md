@@ -33,5 +33,43 @@ fix what looked wrong.
 - The script is written from a fixed set of facts. Any number in the AI's answer that isn't in
   the facts gets the answer thrown out, and the template is used. Tested.
 
+## Fri Dec 18: reframed the pitch
+
+**Decision:** The challenge asks how I'd build SprintRay's next PMS. "Don't rebuild the PMS"
+could read as dodging that. ReadyChair is now pitched as the first phase of a PMS built around
+printing: beside the PMS, then own the schedule, then the full PMS. The code didn't change.
+
+**Decided against:** Building a generic PMS. It would be a thin copy of Dentrix in a weekend,
+and it wouldn't use anything only SprintRay has.
+
+## Sun Dec 20: auto-order resin
+
+**Decision:** Each resin has an auto-order switch and a stock level (the existing reorder point,
+now editable on the Materials page). When a booking pushes the 3-week forecast below that level,
+ReadyChair orders the suggested bottles from SprintRay. Turning it on while already low orders
+right away. Demo orders still arrive instantly; real ones would track shipping time.
+
+**Mistake caught:** Claude's first test passed for the wrong reason. Its threshold was already
+crossed before the booking, so it never checked that the new print job counted. With a tighter
+test it failed: the database session doesn't flush on its own, so the forecast missed the job just
+booked. Fixed with a flush before the check.
+
+## Sun Dec 20: getting ready to submit
+
+**Fixes**
+- *The live demo would have gone stale.* Demo data was built once at startup, so a server started
+  today would show an empty "today" tomorrow, with Maria's visit in the past. The demo office now
+  records the day its data was built, and the first request on a new day rebuilds it. Tested.
+- *The booking message said "today" using the browser's UTC date,* so evening demos in the US
+  showed a day name instead. It now uses the server's answer.
+- Renamed the first screen to "Morning huddle". The huddle is a meeting offices already have,
+  which is the point of judgment call 3.
+
+**Stats checked.** The first plan said "$500K–$1M per office", "about 1 in 5 has a printer" and
+"Dentrix runs at about 100K locations". Checked against sources: Dentrix reports more than
+48,000 practices, the ADA survey says 17% of dentists use a printer, and the unscheduled-treatment
+figure is Henry Schein One's "hundreds of thousands per provider". "Half of accepted cases get
+completed" had no source and was removed. Sources are listed in PLAN.md.
+
 ## Next entries
 Add what you change, what Claude got wrong, and what you decided against.

@@ -29,10 +29,10 @@ export function OfferPanel({ itemId, onClose, onDone }: Props) {
     if (!m || !pick) return;
     setBusy(true); setError(null);
     try {
-      await api.book(m.treatment_item_id, pick.start);
+      const res = await api.book(m.treatment_item_id, pick.start);
       const what = plainProcedure(m.procedure.code, m.procedure.name);
-      const isToday = pick.start.slice(0, 10) === new Date().toISOString().slice(0, 10) && m.same_day?.start === pick.start;
-      onDone(`Booked ${m.patient.name.split(" ")[0]}'s ${what.toLowerCase()} for ${isToday ? "today" : day(pick.start)} at ${time(pick.start)}. Resin reserved.`);
+      const isToday = res.outcome === "booked_today";
+      onDone(`Booked ${m.patient.name.split(" ")[0]}'s ${what.toLowerCase()} for ${isToday ? "today" : day(pick.start)} at ${time(pick.start)}. Resin reserved. ${res.auto_ordered.join(" ")}`.trim());
     } catch (e: any) { setError(e.message); } finally { setBusy(false); }
   };
 

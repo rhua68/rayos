@@ -1,16 +1,16 @@
 import { useCallback, useEffect, useState } from "react";
-import { api, type Huddle as H, type Match } from "../api";
+import { api, type Overview as H, type Match } from "../api";
 import { day, longDay, money, plainProcedure, time } from "../fmt";
 import { Timeline } from "../components/Timeline";
 import { OfferPanel } from "../components/OfferPanel";
 import { useToast } from "../components/Toast";
 
-export function Huddle() {
+export function Overview() {
   const [h, setH] = useState<H | null>(null);
   const [open, setOpen] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const toast = useToast();
-  const load = useCallback(() => api.huddle().then(setH).catch((e) => setError(e.message)), []);
+  const load = useCallback(() => api.overview().then(setH).catch((e) => setError(e.message)), []);
   useEffect(() => { load(); }, [load]);
 
   if (error) return <p className="p-10 text-short">Couldn't load the huddle list: {error}</p>;

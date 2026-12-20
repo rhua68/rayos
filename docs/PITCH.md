@@ -1,0 +1,61 @@
+# ReadyChair: SprintRay's PMS, starting with the printer
+
+**Live demo:** [link] · **Video:** [link] · **Code:** [link]
+
+## The problem
+- Diagnosed treatment goes unscheduled. Patients leave saying "I'll call to schedule" and often
+  don't. Henry Schein One's data puts it at hundreds of thousands of dollars per provider.[^1]
+- Printing is still early: 17% of dentists in an ADA survey use a 3D printer, and two-thirds of
+  them started in the last two years.[^2] An idle printer sells less resin and fewer AI designs,
+  and makes a weaker story for the next buyer.
+- The reason: today's PMS schedules chairs and dentists. It doesn't know the printer exists.
+
+## The bet
+SprintRay's next-generation PMS should schedule the printer and the resin alongside the chair
+and the dentist. Then same-visit dentistry is just a booking. No other PMS company can build
+this well, because none of them know the printers.
+
+## What I built
+ReadyChair, the first piece. Each morning it lists patients already on today's schedule who have
+printable treatment waiting. It fits that treatment in right after their visit or, if they
+can't stay, books the next date when chair, dentist, printer and resin are all free. It shows the
+price after insurance and a script for the front desk, and a staff member clicks Book. Booking
+queues the print and reserves the resin, and if that pushes a resin below the office's set level,
+ReadyChair can order more from SprintRay automatically. SprintRay gets a fleet view of resin demand and idle
+printers across offices.
+
+## How it becomes the PMS
+| Phase | What the office uses | What ReadyChair owns | Move on when |
+|---|---|---|---|
+| **1. Beside the PMS** | Their current PMS, plus ReadyChair each morning | Same-day and next-ready-date booking, print queue, resin | Most printable cases are booked through ReadyChair |
+| **2. Own the schedule** | ReadyChair for scheduling and treatment plans; old PMS for billing | Schedule, treatment plan, patient record | The old PMS is mostly a billing system |
+| **3. The full PMS** | ReadyChair only | Charting, billing, claims, messages, built around printing | — |
+
+No office has to switch systems to get value, and each phase pays for itself before the next
+one starts.
+
+## Why SprintRay wins this
+- SprintRay already has printers in offices and a relationship with each of them.
+- Resin, print and design data tell SprintRay what's coming. No PMS vendor has that.
+- Every booking ReadyChair makes means more resin and more design use for SprintRay.
+
+## Judgment calls
+- **Rules decide, AI explains.** Scheduling, prices and resin are tested code. AI writes the
+  front-desk script, and any AI text with a number not in the facts is thrown out.
+- **Suggest, don't do.** Nothing is booked without a person clicking Book.
+- **Left out on purpose:** claims, X-rays, gum charting, texting, logins, HIPAA hosting.
+  These are Phase 2–3 work, and none of them test the core idea.
+
+## How I built it
+I designed the system and made the product calls, and Claude wrote most of the code. I caught
+its mistakes: the morning list could give two patients the same dentist and printer time, and it
+offered Christmas Day. Each fix has a test. The full record is in `docs/BUILD_LOG.md`.
+
+## First 90 days with SprintRay
+1. An Open Dental adapter (public API) and a pilot at 3 offices
+2. Measure same-day acceptance against "call to schedule"
+3. Real auto-orders with shipping times, instead of the demo's instant delivery
+4. Log print outcomes (fit / adjusted / remade) and feed them back to SprintRay's design AI
+
+[^1]: Henry Schein One, "Average providers are losing hundreds of thousands in unscheduled treatment": https://henryscheinone.com/insights/blogs/average-providers-are-losing-hundreds-of-thousands-in-unscheduled-treatment
+[^2]: ADA News, May 2023, ADA Clinical Evaluators Panel (277 dentists): https://adanews.ada.org/ada-news/2023/may/ace-panel-report-finds-3d-printing-not-common-in-dental-offices-but-users-report-benefits/

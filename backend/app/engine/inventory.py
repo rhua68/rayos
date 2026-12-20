@@ -81,9 +81,25 @@ def forecast(ctx: Ctx, material: Material, horizon: int = 14) -> dict:
     return {
         "material_id": material.id, "sku": material.sku, "name": material.name,
         "on_hand_ml": material.on_hand_ml, "reorder_point_ml": material.reorder_point_ml,
+        "auto_order": material.auto_order,
         "reserved_14d_ml": round(demand, 1), "status": status,
         "shortage_on": shortage_on.isoformat() if shortage_on else None,
         "reorder_by": reorder_by.isoformat() if reorder_by else None,
         "suggested_bottles": bottles, "bottle_ml": material.bottle_ml, "bottle_price": material.bottle_price,
         "days": rows,
     }
+
+
+def auto_reorder(ctx: Ctx) -> list[str]:
+    """Order from SprintRay for every auto-order resin whose forecast drops below its reorder point.
+    Does not commit; the caller does."""
+    ordered = []
+    for m in materials(ctx):
+        if not m.auto_order:
+            continue
+        bottles = forecast(ctx, m)["suggested_bottles"]
+        if bottles > 0:
+            # shortcut: demo orders arrive instantly; a real order lands after lead_days, track it as incoming stock then.
+            m.on_hand_ml += bottles * m.bottle_ml
+            ordered.append(f"Auto-ordered {bottles} {'bottle' if bottles == 1 else 'bottles'} of {m.name.lower()} from SprintRay.")
+    return ordered

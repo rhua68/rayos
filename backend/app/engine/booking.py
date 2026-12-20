@@ -6,6 +6,7 @@ from datetime import datetime
 from ..models import Offer, PrintJob
 from .context import Ctx
 from .feasibility import search_day
+from .inventory import auto_reorder
 
 
 class BookingError(Exception):
@@ -43,8 +44,10 @@ def book(ctx: Ctx, item_id: int, start: datetime) -> dict:
     outcome = "booked_today" if slot.start.date() == ctx.today else "booked_later"
     ctx.session.add(Offer(treatment_item_id=item.id, created_at=ctx.now, outcome=outcome,
                           appointment_id=appt.id, value=item.procedure.fee))
+    ctx.session.flush()  # the session doesn't autoflush; the forecast must see this print job
+    ordered = auto_reorder(ctx)
     ctx.session.commit()
-    return {"outcome": outcome, "appointment_id": appt.id, "slot": slot.as_dict()}
+    return {"outcome": outcome, "appointment_id": appt.id, "slot": slot.as_dict(), "auto_ordered": ordered}
 
 
 def decline(ctx: Ctx, item_id: int) -> dict:

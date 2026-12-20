@@ -32,7 +32,7 @@ export type Match = {
   booked?: { start: string; end: string; provider: string; operatory: string };
 };
 
-export type Huddle = {
+export type Overview = {
   date: string;
   office: { name: string; city: string };
   summary: {
@@ -43,7 +43,7 @@ export type Huddle = {
 };
 
 export type Forecast = {
-  material_id: number; sku: string; name: string; on_hand_ml: number; reorder_point_ml: number;
+  material_id: number; sku: string; name: string; on_hand_ml: number; reorder_point_ml: number; auto_order: boolean;
   reserved_14d_ml: number; status: "ok" | "reorder" | "shortage"; shortage_on: string | null;
   reorder_by: string | null; suggested_bottles: number; bottle_ml: number; bottle_price: number;
   days: { date: string; use_ml: number; end_ml: number }[];
@@ -64,16 +64,18 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  huddle: () => req<Huddle>("/api/huddle"),
+  overview: () => req<Overview>("/api/huddle"),
   options: (id: number) => req<Match>(`/api/treatment/${id}/options`),
   script: (id: number) => req<{ script: string; source: "ai" | "template"; note?: string }>(`/api/treatment/${id}/script`, { method: "POST" }),
-  book: (id: number, start: string) => req<{ outcome: string }>(`/api/treatment/${id}/book`, { method: "POST", body: JSON.stringify({ start }) }),
+  book: (id: number, start: string) => req<{ outcome: string; auto_ordered: string[] }>(`/api/treatment/${id}/book`, { method: "POST", body: JSON.stringify({ start }) }),
   decline: (id: number) => req(`/api/treatment/${id}/decline`, { method: "POST" }),
   schedule: (day?: string) => req<any>(`/api/schedule${day ? `?day=${day}` : ""}`),
   patients: (q = "") => req<any[]>(`/api/patients?q=${encodeURIComponent(q)}`),
   patient: (id: number) => req<any>(`/api/patients/${id}`),
   inventory: () => req<Forecast[]>("/api/inventory"),
   order: (id: number, bottles: number) => req<Forecast>(`/api/inventory/${id}/order?bottles=${bottles}`, { method: "POST" }),
+  updateMaterial: (id: number, body: { auto_order?: boolean; reorder_point_ml?: number }) =>
+    req<{ auto_ordered: string[] }>(`/api/inventory/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
   dashboard: () => req<any>("/api/dashboard"),
   fleet: () => req<any>("/api/fleet"),
   reset: () => req("/api/reset", { method: "POST" }),

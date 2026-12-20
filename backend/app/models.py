@@ -22,6 +22,7 @@ class Office(Base):
     city: Mapped[str] = mapped_column(String(80))
     # The demo office has full PMS data. Other offices only exist for the SprintRay fleet view.
     is_demo: Mapped[bool] = mapped_column(Boolean, default=False)
+    seeded_on: Mapped[date | None] = mapped_column(Date, nullable=True)  # demo data is built relative to this day
 
 
 # ---------------------------------------------------------------- mock PMS
@@ -137,6 +138,7 @@ class Material(Base):
     bottle_ml: Mapped[float] = mapped_column(Float, default=1000)
     bottle_price: Mapped[float] = mapped_column(Float)
     lead_days: Mapped[int] = mapped_column(Integer, default=3)  # shipping time
+    auto_order: Mapped[bool] = mapped_column(Boolean, default=False)  # order from SprintRay when below reorder point
 
 
 class Printer(Base):

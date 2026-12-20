@@ -4,8 +4,19 @@ ReadyChair turns diagnosed-but-unscheduled dental treatment into booked appointm
 patient can stay, it books them the same day. If they can't, it books the next date when the
 chair, dentist, printer and resin are all guaranteed to be ready.
 
-It sits next to a practice's existing practice management system (PMS). This demo includes a
-small mock PMS as a stand-in for Dentrix or Open Dental.
+It's the first piece of a next-generation practice management system (PMS) for SprintRay: one
+where printers and resin are on the schedule next to the chairs and dentists. It grows in
+three phases:
+
+1. **Beside the PMS (this demo).** Connects to Dentrix or Open Dental through an adapter, so
+   offices get value without switching systems.
+2. **Own the schedule and treatment plan.** The front desk books in ReadyChair, and the old PMS
+   keeps billing and charting.
+3. **The full PMS.** Charting, billing and claims, built around printing.
+
+This demo includes a small mock PMS (schedule, patients, tooth chart, treatment plans,
+insurance estimates) as a stand-in for Dentrix or Open Dental, and as a first version of
+Phase 2. See `docs/PLAN.md` for the full plan.
 
 All patients, offices, prices and times in the demo are made up.
 
@@ -13,11 +24,11 @@ All patients, offices, prices and times in the demo are made up.
 
 | Screen | What it shows |
 |---|---|
-| **Huddle** | The morning list: today's patients with printable treatment waiting, who can finish it today, and the next ready date for everyone else |
+| **Morning huddle** | The morning list: today's patients with printable treatment waiting, who can finish it today, and the next ready date for everyone else |
 | **Offer panel** | The price after insurance, the plan for the visit (chair, print, wash and cure, seat), the next three ready dates, a script for the front desk, and a one-click booking |
 | **Schedule** | Chairs and printers side by side. Bookings made by ReadyChair are outlined in amber |
 | **Patients** | The mock PMS: tooth chart, insurance, treatment plan, appointments |
-| **Materials** | Resin on hand, resin reserved by booked prints, the forecast for the next 3 weeks, and when to reorder |
+| **Materials** | Resin on hand, resin reserved by booked prints, the forecast for the next 3 weeks, when to reorder, and an auto-order switch that orders from SprintRay when stock drops below a level you set |
 | **Fleet view** | What SprintRay sees across offices: printer use, resin already booked, offices about to run out, idle printers |
 
 The demo clock is always 7:45 AM today (morning huddle time). Set `READYCHAIR_REAL_CLOCK=1`
@@ -31,16 +42,16 @@ You need Python 3.11+ and Node 18+.
 start.bat
 ```
 
-Then open http://127.0.0.1:8800.
+Then open http://127.0.0.1:8810.
 
 For development with hot reload, run the backend and frontend separately:
 
 ```bat
 cd backend
-..\.venv\Scripts\python -m uvicorn app.main:app --reload --port 8800
+..\.venv\Scripts\python -m uvicorn app.main:app --reload --port 8810
 
 cd frontend
-npm run dev        :: http://localhost:5173, API calls go to :8800
+npm run dev        :: http://localhost:5173, API calls go to :8810
 ```
 
 Tests: `cd backend && ..\.venv\Scripts\python -m pytest -q`

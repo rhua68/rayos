@@ -8,6 +8,11 @@ export function Inventory() {
   const toast = useToast();
   const load = () => api.inventory().then(setRows);
   useEffect(() => { load(); }, []);
+  const update = async (id: number, body: { auto_order?: boolean; reorder_point_ml?: number }) => {
+    const r = await api.updateMaterial(id, body);
+    r.auto_ordered.forEach((msg) => toast(msg));
+    load();
+  };
   if (!rows) return <p className="p-10 text-ink-soft">Loading materials…</p>;
 
   return (
@@ -29,6 +34,21 @@ export function Inventory() {
                 {f.status === "reorder" && `Drops below the reorder point. Order by ${day(f.reorder_by!)}.`}
                 {f.status === "ok" && "Enough for every booking in the next 3 weeks."}
               </p>
+              <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+                <label className="inline-flex cursor-pointer items-center gap-2">
+                  <input type="checkbox" className="h-4 w-4 accent-scrub" checked={f.auto_order}
+                    onChange={(e) => update(f.material_id, { auto_order: e.target.checked })} />
+                  Auto-order from SprintRay below
+                </label>
+                <input type="number" min={0} step={50} defaultValue={f.reorder_point_ml} key={f.reorder_point_ml}
+                  aria-label={`Reorder point for ${f.name}, in mL`}
+                  className="w-20 rounded border border-line px-2 py-0.5 text-right"
+                  onBlur={(e) => {
+                    const v = Number(e.target.value);
+                    if (e.target.value !== "" && v >= 0 && v !== f.reorder_point_ml) update(f.material_id, { reorder_point_ml: v });
+                  }} />
+                <span className="text-ink-soft">mL</span>
+              </div>
             </div>
             <Spark f={f} />
             <div className="md:text-right">

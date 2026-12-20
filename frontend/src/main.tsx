@@ -4,7 +4,7 @@ import { BrowserRouter, NavLink, Route, Routes } from "react-router-dom";
 import { CalendarDays, Factory, FlaskConical, Sunrise, Users } from "lucide-react";
 import "./index.css";
 import { ToastProvider } from "./components/Toast";
-import { Huddle } from "./pages/Huddle";
+import { Overview } from "./pages/Overview";
 import { Schedule } from "./pages/Schedule";
 import { Patients, PatientDetail } from "./pages/Patients";
 import { Inventory } from "./pages/Inventory";
@@ -12,7 +12,7 @@ import { Fleet } from "./pages/Fleet";
 import { api } from "./api";
 
 const NAV = [
-  { to: "/", label: "Huddle", icon: Sunrise, end: true },
+  { to: "/", label: "Morning huddle", icon: Sunrise, end: true },
   { to: "/schedule", label: "Schedule", icon: CalendarDays },
   { to: "/patients", label: "Patients", icon: Users },
   { to: "/inventory", label: "Materials", icon: FlaskConical },
@@ -48,7 +48,7 @@ function Shell() {
       </div>
       <main className="min-w-0">
         <Routes>
-          <Route path="/" element={<Huddle />} />
+          <Route path="/" element={<Overview />} />
           <Route path="/schedule" element={<Schedule />} />
           <Route path="/patients" element={<Patients />} />
           <Route path="/patients/:id" element={<PatientDetail />} />

@@ -22,5 +22,5 @@ are all ready. Includes a SprintRay fleet view of resin demand and printer use.
 ## Commands
 - Tests: `cd backend && python -m pytest -q`
 - Rebuild demo data: `cd backend && python -m app.seed`
-- Run: `cd backend && uvicorn app.main:app --reload --port 8800` and `cd frontend && npm run dev`
+- Run: `cd backend && uvicorn app.main:app --reload --port 8810` and `cd frontend && npm run dev`
 - Type-check: `cd frontend && npx tsc --noEmit -p .`

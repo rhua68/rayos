@@ -1,4 +1,4 @@
-"""ReadyChair API. Run:  uvicorn app.main:app --reload --port 8800"""
+"""ReadyChair API. Run:  uvicorn app.main:app --reload --port 8810"""
 from __future__ import annotations
 
 from datetime import date, datetime, time
@@ -7,7 +7,7 @@ from pathlib import Path
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -18,7 +18,7 @@ from .engine.booking import BookingError, book, decline
 from .engine.context import Ctx, business_days, day_bounds
 from .engine.huddle import build_huddle, evaluate, todays_visit
 from .engine.insurance import estimate
-from .engine.inventory import forecast, materials
+from .engine.inventory import auto_reorder, forecast, materials
 from .engine.metrics import fleet, practice_dashboard
 from .models import Appointment, Material, Office, PrintJob, Printer, TreatmentItem
 from .pms.mock import MockPMS
@@ -37,6 +37,10 @@ def _ensure_db() -> None:
 
 def get_ctx(s: Session = Depends(get_session)) -> Ctx:
     office = s.scalar(select(Office).where(Office.is_demo.is_(True)))
+    if office is not None and office.seeded_on != clock.today():
+        s.close()  # release SQLite before the rebuild drops the tables
+        build()  # demo data is relative to the day it was built; a new day needs a new "today"
+        office = s.scalar(select(Office).where(Office.is_demo.is_(True)))
     if office is None:
         raise HTTPException(503, "No demo office. POST /api/reset to build the demo data.")
     return Ctx(s, MockPMS(s, office.id), clock.now())
@@ -176,6 +180,26 @@ def order(material_id: int, bottles: int = 1, ctx: Ctx = Depends(get_ctx)):
     m.on_hand_ml += bottles * m.bottle_ml
     ctx.session.commit()
     return forecast(ctx, m)
+
+
+class MaterialIn(BaseModel):
+    auto_order: bool | None = None
+    reorder_point_ml: float | None = Field(None, ge=0, le=100_000)
+
+
+@app.patch("/api/inventory/{material_id}")
+def update_material(material_id: int, body: MaterialIn, ctx: Ctx = Depends(get_ctx)):
+    """Turn auto-order on or off, or change the stock level that triggers it."""
+    m = ctx.session.get(Material, material_id)
+    if m is None or m.office_id != ctx.office_id:
+        raise HTTPException(404, "Material not found")
+    if body.auto_order is not None:
+        m.auto_order = body.auto_order
+    if body.reorder_point_ml is not None:
+        m.reorder_point_ml = body.reorder_point_ml
+    ordered = auto_reorder(ctx)  # already below the line: order now
+    ctx.session.commit()
+    return {"auto_ordered": ordered}
 
 
 @app.get("/api/dashboard")

@@ -8,7 +8,7 @@ from app.engine.feasibility import search_day
 from app.engine.huddle import build_huddle
 from app.engine.insurance import estimate
 from app.engine.inventory import available_ml, forecast, material_by_sku
-from app.models import InsurancePlan, Patient, PrintJob, Procedure, TreatmentItem
+from app.models import InsurancePlan, Material, Patient, PrintJob, Procedure, TreatmentItem
 
 
 def maria_crown(ctx) -> TreatmentItem:
@@ -123,3 +123,17 @@ def test_forecast_flags_shortage(ctx):
     ctx.session.flush()
     f = forecast(ctx, mat)
     assert f["status"] == "shortage" and f["reorder_by"] is not None and f["suggested_bottles"] >= 1
+
+
+def test_auto_order_tops_up_when_a_booking_drops_resin_below_reorder_point(ctx):
+    item = maria_crown(ctx)
+    slot = search_day(ctx, item, ctx.today).slot
+    mat = ctx.session.get(Material, slot.material_id)
+    mat.auto_order = True
+    low = min(d["end_ml"] for d in forecast(ctx, mat)["days"])
+    mat.reorder_point_ml = low - slot.material_ml / 2  # fine before booking, only this booking crosses it
+    assert forecast(ctx, mat)["status"] == "ok"
+    before = mat.on_hand_ml
+    result = book(ctx, item.id, slot.start)
+    assert result["auto_ordered"] and mat.on_hand_ml > before
+    assert forecast(ctx, mat)["status"] == "ok"

@@ -88,7 +88,7 @@ def build(seed: int = 7) -> None:
     s = SessionLocal()
 
     # ---------------------------------------------------------- reference data
-    office = Office(name="Silver Lake Dental Co.", city="Los Angeles", is_demo=True)
+    office = Office(name="Silver Lake Dental Co.", city="Los Angeles", is_demo=True, seeded_on=today)
     s.add(office)
     s.flush()
 

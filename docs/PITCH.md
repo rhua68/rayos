@@ -1,6 +1,6 @@
 # RayOS: SprintRay's PMS, starting with the printer
 
-**Live demo:** https://rayos.onrender.com (free tier: first load after idle takes ~1 min) · **Video:** [link] · **Code:** https://github.com/rhua68/rayos
+**Live demo:** https://rayos.onrender.com (free tier: first load after idle takes ~1 min) · **Code:** https://github.com/rhua68/rayos
 
 ## The problem
 - Diagnosed treatment goes unscheduled. Patients leave saying "I'll call to schedule" and often
@@ -8,7 +8,7 @@
 - Printing is still early: 17% of dentists in an ADA survey use a 3D printer, and two-thirds of
   them started in the last two years.[^2] An idle printer sells less resin and fewer AI designs,
   and makes a weaker story for the next buyer.
-- The reason: today's PMS schedules chairs and dentists. It doesn't know the printer exists.
+- The reason: today's PMS schedules chairs and dentists but not the printer or resin. This means that the front desk can't tell if a crown can be printed in time, so they book a follow up visit which patients drop off.
 
 ## The bet
 SprintRay's next-generation PMS should schedule the printer and the resin alongside the chair
@@ -16,7 +16,7 @@ and the dentist. Then same-visit dentistry is just a booking. No other PMS compa
 this well, because none of them know the printers.
 
 ## What I built
-RayOS, the first piece. Each morning it lists patients already on today's schedule who have
+Each morning, RayOS lists patients already on today's schedule who have
 printable treatment waiting. It fits that treatment in right after their visit or, if they
 can't stay, books the next date when chair, dentist, printer and resin are all free. It shows the
 price after insurance and a script for the front desk, and a staff member clicks Book. Booking
@@ -26,7 +26,6 @@ printers across offices.
 
 ## How it becomes the PMS
 | Phase | What the office uses | What RayOS owns | Move on when |
-|---|---|---|---|
 | **1. Beside the PMS** | Their current PMS, plus RayOS each morning | Same-day and next-ready-date booking, print queue, resin | Most printable cases are booked through RayOS |
 | **2. Own the schedule** | RayOS for scheduling and treatment plans; old PMS for billing | Schedule, treatment plan, patient record | The old PMS is mostly a billing system |
 | **3. The full PMS** | RayOS only | Charting, billing, claims, messages, built around printing | — |
@@ -47,12 +46,12 @@ one starts.
   likely-to-accept score that orders the morning list. None of it books, bills or diagnoses alone.
 - **Suggest, don't do.** Nothing is booked without a person clicking Book.
 - **Left out on purpose:** claims, X-rays, gum charting, texting, logins, HIPAA hosting.
-  These are Phase 2–3 work, and none of them test the core idea.
+  
 
 ## How I built it
 I designed the system and made the product calls, and Claude wrote most of the code. I caught
 its mistakes: the morning list could give two patients the same dentist and printer time, and it
-offered Christmas Day. Each fix has a test. The full record is in `docs/BUILD_LOG.md`.
+offered Christmas Day. Each fix has a test. The full record is in `docs/BUILD_LOG.md`. 
 
 ## First 90 days with SprintRay
 1. HIPAA before any real patient data: a signed BAA with each pilot office, HIPAA-eligible

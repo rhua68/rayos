@@ -1,6 +1,6 @@
 # RayOS: SprintRay's PMS, starting with the printer
 
-**Live demo:** [link] · **Video:** [link] · **Code:** [link]
+**Live demo:** https://rayos.onrender.com (free tier: first load after idle takes ~1 min) · **Video:** [link] · **Code:** https://github.com/rhua68/rayos
 
 ## The problem
 - Diagnosed treatment goes unscheduled. Patients leave saying "I'll call to schedule" and often

@@ -1,5 +1,7 @@
 # RayOS
 
+**Live demo:** https://rayos.onrender.com (the first load after it has been idle takes about a minute)
+
 RayOS turns diagnosed-but-unscheduled dental treatment into booked appointments. If the
 patient can stay, it books them the same day. If they can't, it books the next date when the
 chair, dentist, printer and resin are all guaranteed to be ready.

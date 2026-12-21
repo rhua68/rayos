@@ -98,6 +98,8 @@ Toward Phases 2 and 3:
 5. AI clinical note → CDT code and claim attachments for printed restorations
 6. Scheduling and treatment plans stored in RayOS, with the old PMS kept in sync
 
+Production hardening (database, logins, HIPAA hosting) is listed under Architecture in the README.
+
 ## Sources
 1. Henry Schein One, "Average providers are losing hundreds of thousands in unscheduled treatment": https://henryscheinone.com/insights/blogs/average-providers-are-losing-hundreds-of-thousands-in-unscheduled-treatment
 2. ADA News, May 2023, ADA Clinical Evaluators Panel report on 3D printing (277 dentists): https://adanews.ada.org/ada-news/2023/may/ace-panel-report-finds-3d-printing-not-common-in-dental-offices-but-users-report-benefits/

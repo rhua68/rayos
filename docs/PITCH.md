@@ -44,11 +44,20 @@ one starts.
 - **More AI later, same rule.** Later phases add AI that drafts while staff approve: a chart
   summary for each patient before the huddle, insurance pre-authorization drafts, and a
   likely-to-accept score that orders the morning list. None of it books, bills or diagnoses alone.
+- **All four ready, not two.** A time is offered only when the chair, dentist, printer and resin
+  are all free. Two patients are never offered the same slot, and resin is reserved at booking.
+- **Fit the morning huddle.** Offices already meet before the first patient. RayOS shows up
+  there instead of asking for a new habit.
 - **Suggest, don't do.** Nothing is booked without a person clicking Book.
 - **Left out on purpose:** claims, X-rays, gum charting, texting, logins, HIPAA hosting.
   
 
+Full reasoning: `docs/PLAN.md` (product) and `docs/BUILD_LOG.md` (decisions and AI mistakes caught).
+
 ## How I built it
+FastAPI, React and SQLite in one container. The engine reads the PMS only through one adapter,
+so connecting Open Dental is one new file. Architecture and production changes are in the README.
+
 I designed the system and made the product calls, and Claude wrote most of the code. I caught
 its mistakes: the morning list could give two patients the same dentist and printer time, and it
 offered Christmas Day. Each fix has a test. The full record is in `docs/BUILD_LOG.md`. 

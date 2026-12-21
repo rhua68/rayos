@@ -22,6 +22,16 @@ Phase 2. See `docs/PLAN.md` for the full plan.
 
 All patients, offices, prices and times in the demo are made up.
 
+## Try it in 3 minutes
+
+1. **Morning huddle:** today's patients with printable treatment waiting. Click **Offer 11:00** on Maria Lopez.
+2. **Offer panel:** her crown, price after insurance, the visit plan and a front-desk script. Click **Book today at 11:00**.
+3. **Schedule:** Maria's crown is outlined in amber, with its print job on a printer lane.
+4. **Materials:** tick **Auto-order from SprintRay** on a resin marked for reorder, and RayOS orders more.
+5. **Fleet view** (sidebar, "For SprintRay"): resin demand and idle printers across offices.
+
+Everyone shares one demo. If Maria is already booked, click **Reset demo data** in the sidebar.
+
 ## What's in the demo
 
 | Screen | What it shows |
@@ -71,7 +81,11 @@ The `Dockerfile` builds the web app and serves it with the API in one container.
 Render: create a service from the repo, and it will use the Dockerfile. The container rebuilds
 the demo data on every start. Add `ANTHROPIC_API_KEY` as a variable for AI scripts.
 
-## How it works
+## Architecture
+
+**Stack:** Python/FastAPI, SQLAlchemy and SQLite on the backend; React, TypeScript and Tailwind
+on the frontend; one Docker container. Plain, fast-to-build tools, so the time went into the
+scheduling logic.
 
 ```
 backend/app/
@@ -91,6 +105,23 @@ frontend/src/         React + TypeScript + Tailwind
 be checked and explained ("not today: no dentist free long enough"). AI only writes the words.
 
 **Nothing happens without staff.** RayOS suggests. A person clicks Book.
+
+**One door to the PMS.** The engine never reads PMS tables directly, only `PMSAdapter`. Today
+that's the mock; Open Dental is one new adapter file, not a rewrite.
+
+**Offers are planned together.** The morning list goes from highest value down and "holds" each
+chosen slot, so two patients are never offered the same dentist, chair or printer time.
+
+**Resin is reserved, not just counted.** A booking holds its resin. That's what makes the
+3-week forecast and auto-order possible, and why a date is never offered for a print the office
+can't make.
+
+### What changes for production
+- SQLite → Postgres, with each practice's data kept separate
+- Logins, an audit log, and HIPAA-eligible hosting with a BAA
+- Real PMS adapters, Open Dental first (public API)
+- Auto-orders that track shipping instead of arriving instantly
+- The daily demo rebuild goes away; real data comes from the PMS
 
 ## Not in the demo, on purpose
 

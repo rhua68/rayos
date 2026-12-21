@@ -8,7 +8,7 @@
 - Printing is still early: 17% of dentists in an ADA survey use a 3D printer, and two-thirds of
   them started in the last two years.[^2] An idle printer sells less resin and fewer AI designs,
   and makes a weaker story for the next buyer.
-- The reason: today's PMS schedules chairs and dentists but not the printer or resin. This means that the front desk can't tell if a crown can be printed in time, so they book a follow up visit which patients drop off.
+- The reason: today's PMS schedules chairs and dentists but not the printer or resin. This means that the front desk can't tell if a crown can be printed in time, so they book a follow-up visit, which patients often skip.
 
 ## The bet
 SprintRay's next-generation PMS should schedule the printer and the resin alongside the chair
@@ -26,6 +26,7 @@ printers across offices.
 
 ## How it becomes the PMS
 | Phase | What the office uses | What RayOS owns | Move on when |
+|---|---|---|---|
 | **1. Beside the PMS** | Their current PMS, plus RayOS each morning | Same-day and next-ready-date booking, print queue, resin | Most printable cases are booked through RayOS |
 | **2. Own the schedule** | RayOS for scheduling and treatment plans; old PMS for billing | Schedule, treatment plan, patient record | The old PMS is mostly a billing system |
 | **3. The full PMS** | RayOS only | Charting, billing, claims, messages, built around printing | — |

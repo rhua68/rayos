@@ -70,13 +70,3 @@ booked. Fixed with a flush before the check.
 48,000 practices, the ADA survey says 17% of dentists use a printer, and the unscheduled-treatment
 figure is Henry Schein One's "hundreds of thousands per provider". "Half of accepted cases get
 completed" had no source and was removed. Sources are listed in PLAN.md.
-
-## Sun Dec 20: renamed ReadyChair to RayOS
-"ReadyChair" named phase 1 only, a chair that's ready. The pitch is a full PMS, so the name
-should fit phase 3. RayOS sits with SprintRay's own naming (RayWare). Considered InstaBook: it
-says "book it now" well but reads like a consumer app and names one feature, not the system.
-Internal names (`booked_by_readychair`, `READYCHAIR_*` env vars, the database file) were kept to
-avoid breaking code and data for no visible gain.
-
-## Next entries
-Add what you change, what Claude got wrong, and what you decided against.

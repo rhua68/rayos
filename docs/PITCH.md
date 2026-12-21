@@ -42,6 +42,9 @@ one starts.
 ## Judgment calls
 - **Rules decide, AI explains.** Scheduling, prices and resin are tested code. AI writes the
   front-desk script, and any AI text with a number not in the facts is thrown out.
+- **More AI later, same rule.** Later phases add AI that drafts while staff approve: a chart
+  summary for each patient before the huddle, insurance pre-authorization drafts, and a
+  likely-to-accept score that orders the morning list. None of it books, bills or diagnoses alone.
 - **Suggest, don't do.** Nothing is booked without a person clicking Book.
 - **Left out on purpose:** claims, X-rays, gum charting, texting, logins, HIPAA hosting.
   These are Phase 2–3 work, and none of them test the core idea.
@@ -52,10 +55,13 @@ its mistakes: the morning list could give two patients the same dentist and prin
 offered Christmas Day. Each fix has a test. The full record is in `docs/BUILD_LOG.md`.
 
 ## First 90 days with SprintRay
-1. An Open Dental adapter (public API) and a pilot at 3 offices
-2. Measure same-day acceptance against "call to schedule"
-3. Real auto-orders with shipping times, instead of the demo's instant delivery
-4. Log print outcomes (fit / adjusted / remade) and feed them back to SprintRay's design AI
+1. HIPAA before any real patient data: a signed BAA with each pilot office, HIPAA-eligible
+   encrypted hosting, logins, and an audit log of who opened which patient
+2. An Open Dental adapter (public API) and a pilot at 3 offices
+3. Pilot success metric: the share of printable treatment booked within 7 days of diagnosis,
+   against each office's own last 6 months from their PMS. Goal: up 15 points, with no rise in remakes
+4. Real auto-orders with shipping times, instead of the demo's instant delivery
+5. Log print outcomes (fit / adjusted / remade) and feed them back to SprintRay's design AI
 
 [^1]: Henry Schein One, "Average providers are losing hundreds of thousands in unscheduled treatment": https://henryscheinone.com/insights/blogs/average-providers-are-losing-hundreds-of-thousands-in-unscheduled-treatment
 [^2]: ADA News, May 2023, ADA Clinical Evaluators Panel (277 dentists): https://adanews.ada.org/ada-news/2023/may/ace-panel-report-finds-3d-printing-not-common-in-dental-offices-but-users-report-benefits/
